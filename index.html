@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghi nhận yêu cầu cư dân · Tòa Jasmine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1c5138; --green2:#2f6f4e; --gold:#b0894b; --gold-soft:#d8bd8b;
+  --paper:#faf8f2; --card:#ffffff; --ink:#2a2c2b; --ink-soft:#5a5d5a;
+  --line:#e7e1d3; --green-soft:#eef4ef; --amber:#c98a1e; --amber-soft:#fff4e0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--paper);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 80px;}
+.topbar{height:6px;background:linear-gradient(90deg,var(--green) 0%,var(--green2) 55%,var(--gold) 100%);}
+header{background:linear-gradient(160deg,#ffffff 0%,var(--green-soft) 130%);border-bottom:1px solid var(--line);}
+.head-in{max-width:820px;margin:0 auto;padding:26px 18px 24px;}
+.brand{display:flex;align-items:center;gap:14px;}
+.mono{width:52px;height:52px;flex:0 0 52px;border-radius:13px;background:linear-gradient(135deg,var(--green),var(--green2));display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 4px 12px rgba(28,81,56,.26);}
+.mono b{font-family:'Lora',serif;font-weight:700;font-size:23px;color:var(--gold-soft);letter-spacing:1px;}
+.mono .leaf{position:absolute;top:-6px;right:-6px;}
+.brand .wm .l1{font-family:'Lora',serif;font-size:20px;font-weight:700;color:var(--green);letter-spacing:.5px;line-height:1.1;}
+.brand .wm .l2{font-size:11.5px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-top:3px;}
+h1{font-family:'Lora',serif;font-size:29px;font-weight:700;color:var(--green);margin:20px 0 6px;line-height:1.15;}
+.lede{font-size:15.5px;color:var(--ink-soft);max-width:660px;}
+.host{margin-top:14px;display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 8px 6px 6px;font-size:13px;color:var(--ink-soft);}
+.host .dot{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-weight:700;font-size:13px;}
+.host b{color:var(--ink);}
+.purpose{background:var(--amber-soft);border:1px solid #f0dcae;border-radius:12px;padding:13px 15px;font-size:13.5px;color:#7a5a12;margin-top:16px;line-height:1.55;}
+.purpose b{color:#5e4407;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 8px;}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;}
+.stat .n{font-family:'Lora',serif;font-size:29px;font-weight:700;color:var(--green);line-height:1;}
+.stat .l{font-size:11.5px;color:var(--ink-soft);margin-top:6px;letter-spacing:.2px;}
+.stat.ver .n{color:var(--green);} .stat.unver .n{color:var(--amber);}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px;box-shadow:0 8px 24px rgba(28,81,56,.05);}
+.panel h2{font-family:'Lora',serif;font-size:20px;color:var(--green);margin-bottom:4px;}
+.panel .sub{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px;}
+.collapsible{padding:0;overflow:hidden;}
+.panel-toggle{width:100%;display:flex;align-items:center;gap:14px;background:none;border:none;cursor:pointer;font-family:inherit;text-align:left;padding:20px 22px;}
+.panel-toggle .pt-text{flex:1;min-width:0;}
+.panel-toggle .pt-title{font-family:'Lora',serif;font-size:20px;font-weight:700;color:var(--green);display:block;}
+.panel-toggle .pt-sub{font-size:13px;color:var(--ink-soft);display:block;margin-top:3px;font-weight:400;line-height:1.4;}
+.panel-toggle .chev{flex:0 0 auto;color:var(--green);transition:transform .25s;}
+.panel-toggle:hover .pt-title{color:var(--green2);}
+.collapsible.open .panel-toggle .chev{transform:rotate(180deg);}
+.panel-body{padding:2px 22px 22px;display:none;}
+.collapsible.open .panel-body{display:block;animation:slideDown .22s ease;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:14px 0 6px;}
+label span{font-weight:400;color:var(--ink-soft);}
+input,select,textarea{width:100%;font-family:inherit;font-size:15px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;transition:border-color .15s,box-shadow .15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 3px rgba(47,111,78,.12);}
+textarea{min-height:105px;resize:vertical;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.check{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14px;color:var(--ink-soft);cursor:pointer;}
+.check input{width:auto;}
+.privacy{font-size:12.5px;color:var(--ink-soft);background:var(--green-soft);border:1px solid #d8e5db;border-radius:10px;padding:10px 12px;margin-top:14px;line-height:1.5;}
+.btn{margin-top:16px;width:100%;background:var(--green);color:#fff;font-family:inherit;font-weight:600;font-size:15.5px;border:none;border-radius:12px;padding:14px;cursor:pointer;transition:background .15s,transform .05s;letter-spacing:.3px;}
+.btn:hover{background:var(--green2);} .btn:active{transform:translateY(1px);}
+.btn:disabled{opacity:.55;cursor:not-allowed;}
+.msg{font-size:14px;margin-top:12px;padding:11px 13px;border-radius:10px;display:none;}
+.msg.ok{display:block;background:var(--green-soft);color:var(--green);border:1px solid #cfe2d5;}
+.msg.err{display:block;background:#fbeaea;color:#9a3131;border:1px solid #f0cfcf;}
+.sortnote{font-size:12.5px;color:var(--ink-soft);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+.sortnote .b{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;}
+.chip{font-size:12.5px;padding:7px 13px;border-radius:30px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer;transition:all .12s;font-family:inherit;}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff;}
+.list{display:flex;flex-direction:column;gap:14px;}
+.item{border:1px solid var(--line);border-radius:15px;padding:16px 18px;background:#fff;display:flex;gap:15px;}
+.rank{flex:0 0 40px;text-align:center;}
+.rank .rn{font-family:'Lora',serif;font-size:24px;font-weight:700;color:var(--green);line-height:1;}
+.rank .rl{font-size:9.5px;color:var(--ink-soft);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.body{flex:1;min-width:0;}
+.meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px;}
+.who{font-weight:600;font-size:13.5px;color:var(--ink);} .who .apt{color:var(--ink-soft);font-weight:400;}
+.time{font-size:12px;color:#9a978d;margin-left:auto;}
+.tag{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--green-soft);color:var(--green);}
+.q{font-size:15px;color:var(--ink);white-space:pre-wrap;}
+.votes{margin-top:13px;padding-top:13px;border-top:1px solid #f0ece0;}
+.vcounts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:11px;}
+.vc{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:20px;}
+.vc.ver{background:var(--green-soft);color:var(--green);}
+.vc.unver{background:var(--amber-soft);color:var(--amber);}
+.vc .big{font-family:'Lora',serif;font-size:15px;}
+.vbtns{display:flex;gap:9px;flex-wrap:wrap;}
+.vbtns button{font-family:inherit;font-weight:600;font-size:13px;border-radius:10px;padding:9px 15px;cursor:pointer;border:1.5px solid var(--green);}
+.vbtns .primary{background:var(--green);color:#fff;}
+.vbtns .primary:hover{background:var(--green2);}
+.vbtns .ghost{background:#fff;color:var(--green);border-color:var(--line);}
+.vbtns button:disabled{opacity:.5;cursor:not-allowed;}
+.verify{display:none;margin-top:11px;background:#fbf8f1;border:1px solid var(--line);border-radius:11px;padding:12px;}
+.verify.open{display:block;}
+.verify .vin{display:flex;gap:8px;}
+.verify .vin input{flex:1;}
+.verify .vin button{flex:0 0 auto;background:var(--green);color:#fff;border:none;border-radius:10px;padding:0 16px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;}
+.verify .vlab{font-size:12.5px;color:var(--ink-soft);margin-bottom:8px;line-height:1.45;}
+.verify .note{font-size:11.5px;color:var(--ink-soft);margin-top:8px;line-height:1.45;}
+.vmsg{font-size:12.5px;margin-top:8px;}
+.vmsg.ok{color:var(--green);} .vmsg.err{color:#9a3131;}
+.empty{text-align:center;padding:34px 20px;color:var(--ink-soft);}
+.empty .ic{font-size:34px;} .empty p{font-size:14.5px;margin-top:8px;}
+.demo-badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;color:var(--gold);background:#fff;border:1px solid var(--gold-soft);border-radius:6px;padding:2px 7px;vertical-align:middle;margin-left:8px;}
+.warnbar{display:none;background:var(--amber-soft);color:var(--amber);border:1px solid #f0dcae;border-radius:10px;padding:10px 13px;font-size:12.5px;margin-top:16px;text-align:center;}
+footer{text-align:center;font-size:12px;color:#9a978d;margin-top:34px;line-height:1.7;}
+footer b{color:var(--ink-soft);}
+@media(max-width:560px){.stats{grid-template-columns:1fr;}.row2{grid-template-columns:1fr;}h1{font-size:24px;}.item{gap:11px;}.rank{flex:0 0 32px;}}
+
+/* Q&A section */
+.candbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px dashed var(--gold-soft);border-radius:12px;padding:11px 15px;margin-bottom:14px;}
+.candbar .t{font-size:12.5px;color:var(--ink-soft);}
+.candbar button{font-family:inherit;font-weight:600;font-size:12.5px;color:var(--green);background:var(--green-soft);border:1px solid #cfe2d5;border-radius:9px;padding:8px 14px;cursor:pointer;}
+.candbar.on button{background:var(--green);color:#fff;border-color:var(--green);}
+.candauth{display:none;gap:8px;margin-bottom:14px;align-items:flex-start;flex-wrap:wrap;}
+.candauth.show{display:flex;}
+.candauth input{flex:1;min-width:180px;}
+.candauth button{flex:0 0 auto;background:var(--green);color:#fff;border:none;border-radius:10px;padding:11px 16px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;}
+.candauth .vmsg{flex-basis:100%;}
+.answer{margin-top:13px;background:var(--green-soft);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:12px 14px;}
+.answer .ah{font-size:12.5px;font-weight:700;color:var(--green);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.answer .ah .vh{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.answer .at{font-size:14.5px;color:var(--ink);white-space:pre-wrap;line-height:1.6;}
+.replybox{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);}
+.replybox textarea{min-height:72px;font-size:14px;}
+.noans{margin-top:10px;font-size:12.5px;color:#9a978d;font-style:italic;}
+
+.qtag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.3px;}
+.qtag.wait{background:var(--amber-soft);color:var(--amber);}
+.qtag.done{background:var(--green-soft);color:var(--green);}
+.qvote{display:flex;align-items:center;gap:12px;margin-top:11px;}
+.qvc{font-size:13px;color:var(--ink-soft);}
+.qvc b{color:var(--green);font-family:'Lora',serif;font-size:15px;}
+.qvbtn{font-family:inherit;font-weight:600;font-size:12.5px;color:var(--green);background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:7px 14px;cursor:pointer;}
+.qvbtn:hover:not(:disabled){border-color:var(--green);}
+.qvbtn:disabled{opacity:.5;cursor:not-allowed;}
+.candzone{margin-top:30px;}
+.candzone .candbar{margin-bottom:0;}
+.candzone .candauth{margin-top:12px;margin-bottom:0;}
+.submit-inline{margin-top:24px;border:1px solid var(--line);border-radius:14px;background:#fbfaf6;}
+.submit-inline .panel-toggle{padding:16px 18px;}
+.submit-inline .pt-title{font-size:18px;}
+.submit-inline .panel-body{padding:2px 18px 18px;}
+
+.tabs{display:flex;gap:8px;margin:22px 0 6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 6px 18px rgba(28,81,56,.05);}
+.tab{flex:1;font-family:'Be Vietnam Pro',sans-serif;font-weight:600;font-size:15px;color:var(--ink-soft);background:none;border:none;border-radius:10px;padding:13px 10px;cursor:pointer;transition:background .15s,color .15s;line-height:1.25;}
+.tab.active{background:var(--green);color:#fff;box-shadow:0 3px 10px rgba(28,81,56,.2);}
+.tab:hover:not(.active){background:var(--green-soft);color:var(--green);}
+.tabpane{display:none;}
+.tabpane.active{display:block;}
+@media(max-width:560px){.tab{font-size:13px;padding:12px 6px;}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <div class="wm"><div class="l1">HÀ ĐÔ CENTROSA</div><div class="l2">Lắng nghe cư dân · Tòa Jasmine</div></div>
+    </div>
+    <h1>Lắng nghe &amp; đồng hành cùng cư dân Jasmine</h1>
+    <p class="lede">Đây là nơi cư dân hai tòa Jasmine cùng nêu và bình chọn những vấn đề mình quan tâm nhất, đồng thời đặt câu hỏi trực tiếp cho ứng cử viên Ban Quản trị. Mục tiêu là để tiếng nói của cư dân trở nên rõ ràng, công khai và có bằng chứng — đúng tinh thần minh bạch, trách nhiệm và đồng hành.</p>
+    <div class="host"><span class="dot">VH</span><span>Kênh lắng nghe do <b>Võ Thị Hương</b> — cư dân căn hộ J2‑12.02, ứng cử viên Ban Quản trị — lập</span></div>
+    <div class="purpose">ℹ️ Trang này do tôi lập ra để <b>lắng nghe cư dân</b>. Vì tôi <b>chưa phải thành viên Ban Quản trị</b>, tôi chưa thể trực tiếp xử lý hay cập nhật kết quả — nên trang hiện chỉ <b>ghi nhận, tổng hợp và bình chọn</b> các vấn đề cư dân quan tâm, đồng thời <b>tiếp nhận và trả lời công khai</b> câu hỏi của cư dân. Đây sẽ là cơ sở minh bạch, có bằng chứng về nguyện vọng chung để tôi hành động ngay khi được Quý cư dân tín nhiệm.</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="warnbar" id="warnbar">Bản xem thử: trình duyệt này chưa kết nối bộ nhớ lưu trữ nên dữ liệu sẽ không được giữ lại sau khi đóng trang.</div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" id="tabBtn-req" onclick="showTab('req')">Các vấn đề cư dân đang quan tâm</button>
+    <button class="tab" id="tabBtn-qa" onclick="showTab('qa')">Hỏi – Đáp ứng viên công khai</button>
+  </div>
+
+  <div class="tabpane active" id="tab-req">
+  <div class="stats">
+    <div class="stat"><div class="n" id="stTotal">0</div><div class="l">Yêu cầu được ghi nhận</div></div>
+    <div class="stat ver"><div class="n" id="stVer">0</div><div class="l">Lượt đã xác nhận (SĐT/email)</div></div>
+    <div class="stat unver"><div class="n" id="stUnver">0</div><div class="l">Lượt ủng hộ chưa xác nhận</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>Các vấn đề cư dân đang quan tâm</h2>
+    <div class="sortnote"><span class="b"></span> Xếp theo <b>&nbsp;lượt đã xác nhận&nbsp;</b> (cao → thấp), sau đó đến tổng lượt bình chọn.</div>
+    <div class="filters" id="filters"></div>
+    <div class="list" id="list"></div>
+  <div class="collapsible submit-inline" id="submitPanel">
+    <button type="button" class="panel-toggle" id="submitToggle" aria-expanded="false" aria-controls="submitBody">
+      <span class="pt-text">
+        <span class="pt-title">Gửi vấn đề cư dân quan tâm nhất</span>
+        <span class="pt-sub">Bấm để mở biểu mẫu — yêu cầu sẽ hiển thị công khai để cư dân cùng bình chọn.</span>
+      </span>
+      <svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="panel-body" id="submitBody">
+    <div class="row2">
+      <div><label>Họ tên <span>(không bắt buộc)</span></label><input id="fName" placeholder="VD: Nguyễn Văn A" maxlength="60"></div>
+      <div><label>Căn hộ <span>(không bắt buộc)</span></label><input id="fApt" placeholder="VD: J1‑08.05" maxlength="20"></div>
+    </div>
+    <label>Nhóm vấn đề</label>
+    <select id="fCat">
+      <option>Tài chính &amp; quỹ bảo trì</option>
+      <option>Cấp sổ hồng</option>
+      <option>Diện tích chung – riêng</option>
+      <option>An toàn – PCCC</option>
+      <option>Vận hành &amp; dịch vụ</option>
+      <option>Vệ sinh – môi trường</option>
+      <option>Khác</option>
+    </select>
+    <label>Nội dung yêu cầu</label>
+    <textarea id="fMsg" placeholder="Mô tả rõ vấn đề và mong muốn của bạn…" maxlength="1200"></textarea>
+    <label class="check"><input type="checkbox" id="fAnon"> Gửi ẩn danh (ẩn họ tên &amp; căn hộ)</label>
+    <div class="privacy">🔒 Vì nội dung hiển thị công khai, vui lòng <b>không ghi thông tin nhạy cảm</b> (số tài khoản, giấy tờ tùy thân…).</div>
+    <button class="btn" id="submitBtn">Gửi yêu cầu</button>
+    <div class="msg" id="formMsg"></div>
+    </div>
+  </div>
+  </div>
+
+  </div><!-- /tab-req -->
+
+  <div class="tabpane" id="tab-qa">
+  <div class="panel">
+    <h2>Hỏi – Đáp ứng viên công khai</h2>
+    <p class="sub">Câu hỏi của cư dân và phần trả lời trực tiếp từ ứng cử viên Võ Thị Hương.</p>
+    <div class="list" id="qaList"></div>
+  <div class="collapsible submit-inline" id="askPanel">
+    <button type="button" class="panel-toggle" id="askToggle" aria-expanded="false" aria-controls="askBody">
+      <span class="pt-text">
+        <span class="pt-title">Đặt câu hỏi cho ứng cử viên</span>
+        <span class="pt-sub">Bấm để gửi câu hỏi — câu hỏi và phần trả lời sẽ hiển thị công khai để mọi người cùng theo dõi.</span>
+      </span>
+      <svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="panel-body" id="askBody">
+      <div class="row2">
+        <div><label>Họ tên <span>(không bắt buộc)</span></label><input id="qName" placeholder="VD: Nguyễn Văn A" maxlength="60"></div>
+        <div><label>Căn hộ <span>(không bắt buộc)</span></label><input id="qApt" placeholder="VD: J1‑08.05" maxlength="20"></div>
+      </div>
+      <label>Câu hỏi của bạn</label>
+      <textarea id="qMsg" placeholder="Bạn muốn hỏi ứng cử viên điều gì?" maxlength="1000"></textarea>
+      <label class="check"><input type="checkbox" id="qAnon"> Gửi ẩn danh (ẩn họ tên &amp; căn hộ)</label>
+      <div class="privacy">🔒 Câu hỏi hiển thị công khai — vui lòng không ghi thông tin nhạy cảm.</div>
+      <button class="btn" id="qSubmit">Gửi câu hỏi</button>
+      <div class="msg" id="qFormMsg"></div>
+    </div>
+  </div>
+  </div>
+
+
+  <div class="candzone">
+    <div class="candbar" id="candbarWrap">
+      <span class="t">Bạn là ứng cử viên? Đăng nhập để trả lời câu hỏi.</span>
+      <button id="candBtn">Chế độ trả lời</button>
+    </div>
+    <div class="candauth" id="candAuth">
+      <input id="candPass" type="password" placeholder="Mật khẩu trả lời (lần đầu sẽ tự đặt)" maxlength="40">
+      <button id="candEnter">Vào</button>
+      <div class="vmsg" id="candMsg"></div>
+    </div>
+  </div>
+  </div><!-- /tab-qa -->
+
+  <footer>
+    Kênh lắng nghe &amp; tổng hợp ý kiến cư dân Tòa Jasmine.<br>
+    Chưa phải kênh chính thức của Ban Quản trị hay Chủ đầu tư.
+  </footer>
+</div>
+
+<script>
+const KEY="jasmine-portal:requests";
+const DEVKEY="jasmine-portal:device";
+const SALT="jasmine-2026";
+const hasStore = typeof window!=="undefined" && window.storage && typeof window.storage.get==="function";
+let mem=null, memDev=null, memQA=null, memPass=null;
+if(!hasStore){ document.getElementById("warnbar").style.display="block"; }
+
+async function loadAll(){
+  if(!hasStore) return mem||[];
+  try{ const r=await window.storage.get(KEY,true); return r&&r.value?JSON.parse(r.value):[]; }catch(e){ return []; }
+}
+async function saveAll(a){
+  if(!hasStore){ mem=a; return; }
+  try{ await window.storage.set(KEY,JSON.stringify(a),true);}catch(e){console.error(e);}
+}
+async function getDevice(){
+  if(!hasStore){ if(!memDev)memDev="d-"+Math.random().toString(36).slice(2); return memDev; }
+  try{ const r=await window.storage.get(DEVKEY,false); if(r&&r.value)return r.value;
+    const id="d-"+Date.now()+Math.random().toString(36).slice(2); await window.storage.set(DEVKEY,id,false); return id;
+  }catch(e){ return "d-fallback"; }
+}
+// weak hash — demo only (real system must verify by server-side OTP and never expose)
+function hashPhone(p){ let h=2166136261>>>0; const s=SALT+p.replace(/\D/g,"");
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return "h"+(h>>>0).toString(36); }
+
+let items=[], deviceId="", filterCat="all";
+const $=id=>document.getElementById(id);
+function showTab(which){
+  const req=which==="req";
+  $("tab-req").classList.toggle("active",req);
+  $("tab-qa").classList.toggle("active",!req);
+  $("tabBtn-req").classList.toggle("active",req);
+  $("tabBtn-qa").classList.toggle("active",!req);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function esc(s){return(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function timeAgo(t){const d=Math.floor((Date.now()-t)/1000);if(d<60)return"vừa xong";if(d<3600)return Math.floor(d/60)+" phút trước";if(d<86400)return Math.floor(d/3600)+" giờ trước";return Math.floor(d/86400)+" ngày trước";}
+
+const SEED=[
+ {id:"seed-1",apt:"J2‑05.11",anon:false,cat:"Tài chính & quỹ bảo trì",vVer:24+Math.floor(Math.random()*36),vUnver:6+Math.floor(Math.random()*16),contactHashes:[],deviceIds:[],created:Date.now()-86400000*3,
+  msg:"Đề nghị công khai báo cáo thu – chi và tình hình quỹ bảo trì theo từng quý để cư dân giám sát."},
+ {id:"seed-2",apt:"",anon:true,cat:"Cấp sổ hồng",vVer:13+Math.floor(Math.random()*30),vUnver:4+Math.floor(Math.random()*14),contactHashes:[],deviceIds:[],created:Date.now()-86400000*2,
+  msg:"Yêu cầu có lộ trình rõ ràng và cập nhật định kỳ về tiến độ cấp sổ hồng cho các căn còn lại."},
+ {id:"seed-3",apt:"J1‑12.03",anon:false,cat:"An toàn – PCCC",vVer:8+Math.floor(Math.random()*24),vUnver:7+Math.floor(Math.random()*20),contactHashes:[],deviceIds:[],created:Date.now()-86400000,
+  msg:"Kiểm tra và bảo trì định kỳ hệ thống báo cháy, đèn thoát hiểm ở các tầng."}
+];
+function sortItems(arr){
+  return arr.slice().sort((a,b)=> (b.vVer-a.vVer) || ((b.vVer+b.vUnver)-(a.vVer+a.vUnver)) || (b.created-a.created));
+}
+function renderFilters(){
+  const cats=["all","Tài chính & quỹ bảo trì","Cấp sổ hồng","Diện tích chung – riêng","An toàn – PCCC","Vận hành & dịch vụ","Vệ sinh – môi trường","Khác"];
+  const box=$("filters"); box.innerHTML="";
+  cats.forEach(c=>{const b=document.createElement("button");b.className="chip"+(filterCat===c?" on":"");b.textContent=c==="all"?"Tất cả":c;b.onclick=()=>{filterCat=c;render();};box.appendChild(b);});
+}
+function cardHTML(it,idx,rank){
+  const who=it.anon?"Cư dân ẩn danh":(esc(it.name||"Cư dân")+(it.apt?` <span class="apt">· ${esc(it.apt)}</span>`:""));
+  const btns = `
+    <div class="vbtns">
+      <button class="primary" onclick="openVote(${idx})">👍 Bình chọn nếu bạn cũng quan tâm vấn đề này</button>
+    </div>
+    <div class="verify" id="vp${idx}">
+      <div class="vlab">Nhập <b>số điện thoại hoặc email</b> để bình chọn của bạn được tính là <b>đã xác nhận</b> — hoặc để trống nếu chỉ muốn ủng hộ nhanh:</div>
+      <div class="vin"><input id="ph${idx}" placeholder="Số điện thoại hoặc email (không bắt buộc)" maxlength="60"><button onclick="castVote(${idx})">Bình chọn</button></div>
+      <div class="vmsg" id="vm${idx}"></div>
+      <div class="note">🔒 Thông tin liên hệ chỉ dùng để xác nhận người thật &amp; tránh trùng lặp, <b>không hiển thị công khai</b>. (Bản mẫu: thông tin là tự khai báo — website thật sẽ xác thực bằng mã OTP qua SMS/email.)</div>
+    </div>`;
+  return `<div class="item">
+    <div class="rank"><div class="rn">${rank}</div><div class="rl">Hạng</div></div>
+    <div class="body">
+      <div class="meta"><span class="who">${who}</span><span class="tag">${esc(it.cat)}</span><span class="time">${timeAgo(it.created)}</span></div>
+      <div class="q">${esc(it.msg)}</div>
+      <div class="votes">
+        <div class="vcounts">
+          <span class="vc ver">✓ <span class="big">${it.vVer||0}</span> đã xác nhận</span>
+          <span class="vc unver"><span class="big">${it.vUnver||0}</span> chưa xác nhận</span>
+        </div>
+        ${btns}
+      </div>
+    </div>
+  </div>`;
+}
+function render(){
+  renderFilters();
+  const box=$("list");
+  let view=sortItems(items).filter(it=>filterCat==="all"||it.cat===filterCat);
+  if(items.length===0){
+    box.innerHTML=`<div class="empty"><div class="ic">📝</div><p>Chưa có yêu cầu nào được ghi nhận. Hãy là người đầu tiên gửi (mở biểu mẫu ở bên dưới)!</p></div>`;
+  } else if(view.length===0){
+    box.innerHTML=`<div class="empty"><div class="ic">🔍</div><p>Không có yêu cầu nào ở nhóm này.</p></div>`;
+  } else {
+    box.innerHTML=view.map((it,i)=>cardHTML(it,items.indexOf(it),i+1)).join("");
+  }
+  $("stTotal").textContent=items.length;
+  $("stVer").textContent=items.reduce((s,i)=>s+(i.vVer||0),0);
+  $("stUnver").textContent=items.reduce((s,i)=>s+(i.vUnver||0),0);
+}
+async function submit(){
+  const msg=$("fMsg").value.trim(); const fm=$("formMsg"); fm.className="msg";
+  if(msg.length<5){fm.className="msg err";fm.textContent="Vui lòng nhập nội dung yêu cầu (ít nhất vài từ).";return;}
+  const btn=$("submitBtn");btn.disabled=true;btn.textContent="Đang gửi…";
+  items=await loadAll();
+  items.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),name:$("fName").value.trim(),apt:$("fApt").value.trim(),anon:$("fAnon").checked,cat:$("fCat").value,msg,created:Date.now(),vVer:0,vUnver:0,contactHashes:[],deviceIds:[]});
+  await saveAll(items);
+  $("fMsg").value="";$("fName").value="";$("fApt").value="";$("fAnon").checked=false;
+  btn.disabled=false;btn.textContent="Gửi yêu cầu";
+  fm.className="msg ok";fm.textContent="Đã ghi nhận! Yêu cầu của bạn đã hiển thị bên dưới để cư dân cùng bình chọn.";
+  setTimeout(()=>{fm.className="msg";},4500); render();
+}
+function openVote(idx){ const el=$("vp"+idx); if(el) el.classList.toggle("open"); }
+function classifyContact(v){
+  const t=(v||"").trim();
+  if(!t) return {kind:"empty"};
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)) return {kind:"email", key:"e:"+t.toLowerCase()};
+  const d=t.replace(/\D/g,"");
+  if(d.length>=9 && d.length<=11) return {kind:"phone", key:"p:"+d};
+  return {kind:"invalid"};
+}
+async function castVote(idx){
+  const inp=$("ph"+idx), vm=$("vm"+idx); const c=classifyContact(inp.value);
+  if(c.kind==="invalid"){ vm.className="vmsg err"; vm.textContent="Số điện thoại/email chưa hợp lệ. Sửa lại hoặc để trống để ủng hộ nhanh."; return; }
+  items=await loadAll(); const it=items[idx]; if(!it)return;
+  it.deviceIds=it.deviceIds||[]; it.contactHashes=it.contactHashes||[];
+  if(c.kind==="empty"){
+    if(it.deviceIds.includes(deviceId)){ vm.className="vmsg err"; vm.textContent="Bạn đã bình chọn nhanh rồi. Nhập SĐT/email nếu muốn xác nhận bình chọn."; return; }
+    it.deviceIds.push(deviceId); it.vUnver=(it.vUnver||0)+1;
+    await saveAll(items); vm.className="vmsg ok"; vm.textContent="Đã ghi nhận lượt ủng hộ (chưa xác nhận)."; render(); return;
+  }
+  const h=hashPhone(c.key);
+  if(it.contactHashes.includes(h)){ vm.className="vmsg err"; vm.textContent="Liên hệ này đã bình chọn cho yêu cầu này rồi."; return; }
+  it.contactHashes.push(h); it.vVer=(it.vVer||0)+1;
+  if(!it.deviceIds.includes(deviceId)) it.deviceIds.push(deviceId);
+  await saveAll(items); inp.value="";
+  vm.className="vmsg ok"; vm.textContent="Bình chọn đã được xác nhận. Cảm ơn bạn!"; render();
+}
+$("submitBtn").onclick=submit;
+const _sp=$("submitPanel"), _stg=$("submitToggle");
+_stg.onclick=()=>{ const o=_sp.classList.toggle("open"); _stg.setAttribute("aria-expanded",o?"true":"false"); };
+
+// ---------------- Q&A với ứng cử viên ----------------
+const QKEY="jasmine-qa:questions", PKEY="jasmine-qa:pass";
+const QSEED=[
+ {id:"q-1",name:"",apt:"J2-08.03",anon:false,q:"Chị sẽ làm gì để cư dân giám sát được quỹ bảo trì?",ans:"Tôi cam kết thúc đẩy công khai báo cáo thu – chi và tình hình quỹ bảo trì theo quý, quản lý trong tài khoản riêng và ủng hộ kiểm toán độc lập để cư dân giám sát.",ansAt:Date.now()-86400000*2,votes:22+Math.floor(Math.random()*40),voters:[],created:Date.now()-86400000*3},
+ {id:"q-2",name:"",apt:"J1-15.07",anon:false,q:"Ba việc chị sẽ làm ngay nếu được tín nhiệm là gì?",ans:"Công khai tài chính & quỹ bảo trì theo quý; lập kênh tiếp nhận và phản hồi ý kiến cư dân có thời hạn rõ ràng; thúc đẩy lộ trình xử lý sổ hồng, diện tích chung – riêng và an toàn PCCC.",ansAt:Date.now()-3600000*10,votes:16+Math.floor(Math.random()*34),voters:[],created:Date.now()-86400000},
+ {id:"q-3",name:"",apt:"J2-11.09",anon:false,q:"Bao lâu chị sẽ tổ chức họp và báo cáo cho cư dân một lần?",ans:"",ansAt:0,votes:11+Math.floor(Math.random()*28),voters:[],created:Date.now()-3600000*6}
+]
+let qas=[], candMode=false;
+function hashStr(x){ let h=2166136261>>>0; const t=SALT+x; for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);} return "h"+(h>>>0).toString(36); }
+async function loadQA(){ if(!hasStore) return memQA||[]; try{const r=await window.storage.get(QKEY,true);return r&&r.value?JSON.parse(r.value):[];}catch(e){return[];} }
+async function saveQA(a){ if(!hasStore){memQA=a;return;} try{await window.storage.set(QKEY,JSON.stringify(a),true);}catch(e){console.error(e);} }
+function renderQA(){
+  const box=$("qaList"); if(!box) return;
+  if(qas.length===0){ box.innerHTML=`<div class="empty"><div class="ic">💬</div><p>Chưa có câu hỏi nào. Hãy đặt câu hỏi đầu tiên cho ứng cử viên!</p></div>`; return; }
+  const view=qas.slice().sort((a,b)=>{
+    const aa=a.ans?1:0, bb=b.ans?1:0;
+    if(aa!==bb) return aa-bb;                                   // chưa trả lời lên đầu
+    if((b.votes||0)!==(a.votes||0)) return (b.votes||0)-(a.votes||0); // nhiều quan tâm hơn lên trước
+    return b.created-a.created;
+  });
+  box.innerHTML=view.map(it=>{
+    const idx=qas.indexOf(it);
+    const who=it.anon?"Cư dân ẩn danh":(esc(it.name||"Cư dân")+(it.apt?` <span class="apt">· ${esc(it.apt)}</span>`:""));
+    const tag = it.ans ? `<span class="qtag done">Đã trả lời</span>` : `<span class="qtag wait">Chờ trả lời</span>`;
+    const voted = it.voters && it.voters.includes(deviceId);
+    const voteRow = `<div class="qvote"><span class="qvc">👍 <b>${it.votes||0}</b> quan tâm</span><button class="qvbtn" ${voted?'disabled':''} onclick="voteQuestion(${idx})">${voted?'Đã quan tâm':'Quan tâm'}</button></div>`;
+    const ansBlock = it.ans ? `<div class="answer"><div class="ah"><span class="vh">VH</span>Võ Thị Hương trả lời</div><div class="at">${esc(it.ans)}</div></div>` : (candMode?"":`<div class="noans">Chưa có trả lời — ứng cử viên sẽ phản hồi tại đây.</div>`);
+    const reply = candMode ? `<div class="replybox"><textarea id="ans${idx}" placeholder="Nhập câu trả lời công khai…">${esc(it.ans||"")}</textarea><button class="btn" style="margin-top:8px;padding:11px" onclick="postAnswer(${idx})">${it.ans?'Cập nhật trả lời':'Đăng trả lời'}</button></div>` : "";
+    return `<div class="item"><div class="body"><div class="meta"><span class="who">${who}</span>${tag}<span class="time">${timeAgo(it.created)}</span></div><div class="q">${esc(it.q)}</div>${voteRow}${ansBlock}${reply}</div></div>`;
+  }).join("");
+}
+async function submitQuestion(){
+  const q=$("qMsg").value.trim(); const fm=$("qFormMsg"); fm.className="msg";
+  if(q.length<5){fm.className="msg err";fm.textContent="Vui lòng nhập câu hỏi của bạn.";return;}
+  const btn=$("qSubmit");btn.disabled=true;btn.textContent="Đang gửi…";
+  qas=await loadQA();
+  qas.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),name:$("qName").value.trim(),apt:$("qApt").value.trim(),anon:$("qAnon").checked,q,ans:"",ansAt:0,votes:0,voters:[],created:Date.now()});
+  await saveQA(qas);
+  $("qMsg").value="";$("qName").value="";$("qApt").value="";$("qAnon").checked=false;
+  btn.disabled=false;btn.textContent="Gửi câu hỏi";
+  fm.className="msg ok";fm.textContent="Đã gửi câu hỏi! Ứng cử viên sẽ trả lời công khai tại đây.";
+  setTimeout(()=>{fm.className="msg";},4500); renderQA();
+}
+async function postAnswer(idx){ qas=await loadQA(); const it=qas[idx]; if(!it)return; it.ans=$("ans"+idx).value.trim(); it.ansAt=Date.now(); await saveQA(qas); renderQA(); }
+async function voteQuestion(idx){ qas=await loadQA(); const it=qas[idx]; if(!it)return; it.voters=it.voters||[]; if(it.voters.includes(deviceId)){ renderQA(); return; } it.voters.push(deviceId); it.votes=(it.votes||0)+1; await saveQA(qas); renderQA(); }
+function updateCandUI(){ $("candbarWrap").classList.toggle("on",candMode); $("candBtn").textContent=candMode?"Thoát chế độ trả lời":"Chế độ trả lời"; $("candbarWrap").querySelector(".t").textContent=candMode?"Bạn đang ở chế độ trả lời — có thể đăng/sửa câu trả lời bên dưới.":"Bạn là ứng cử viên? Đăng nhập để trả lời câu hỏi."; }
+function wireQA(){
+  const at=$("askToggle"), ap=$("askPanel");
+  at.onclick=()=>{ const o=ap.classList.toggle("open"); at.setAttribute("aria-expanded",o?"true":"false"); };
+  $("qSubmit").onclick=submitQuestion;
+  $("candBtn").onclick=()=>{ if(candMode){ candMode=false; updateCandUI(); renderQA(); return; } $("candAuth").classList.toggle("show"); };
+  $("candEnter").onclick=async ()=>{
+    const pass=$("candPass").value.trim(); const cm=$("candMsg"); cm.className="vmsg";
+    if(pass.length<4){cm.className="vmsg err";cm.textContent="Mật khẩu tối thiểu 4 ký tự.";return;}
+    let stored=null;
+    if(hasStore){ try{const r=await window.storage.get(PKEY,true); stored=r&&r.value?r.value:null;}catch(e){} } else stored=memPass;
+    const h=hashStr(pass);
+    if(!stored){ if(hasStore){ try{await window.storage.set(PKEY,h,true);}catch(e){} } else memPass=h; candMode=true; cm.className="vmsg ok"; cm.textContent="Đã đặt mật khẩu trả lời. Bạn đang ở chế độ trả lời."; }
+    else if(stored===h){ candMode=true; cm.className="vmsg ok"; cm.textContent="Đã vào chế độ trả lời."; }
+    else { cm.className="vmsg err"; cm.textContent="Mật khẩu không đúng."; return; }
+    $("candPass").value=""; $("candAuth").classList.remove("show"); updateCandUI(); renderQA();
+  };
+}
+
+(async()=>{
+  deviceId=await getDevice();
+  items=await loadAll(); if(items.length===0){ items=SEED; await saveAll(items); } render();
+  wireQA(); qas=await loadQA(); if(qas.length===0){ qas=QSEED; await saveQA(qas); } renderQA();
+})();
+</script>
+</body>
+</html>
