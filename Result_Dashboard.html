@@ -60,8 +60,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;
 .bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold2),var(--gold));}
 .cand.elected .rk{background:var(--gold2);color:#3a2c0a;}
 .cand.elected .bar>i{background:linear-gradient(90deg,#7fc79b,#a9dcbb);}
-.cand.elected .nm::after{content:"Trúng cử";font-size:.55em;font-weight:600;color:#0f3524;background:var(--ok);
-  padding:.15em .6em;border-radius:999px;letter-spacing:.02em;}
+.cand.elected .nm::after{content:"";}
 
 .qlvh{display:flex;flex-direction:column;gap:1.1vw;}
 .seg{border:1px solid var(--line);border-radius:14px;padding:1.1vw 1.2vw;}
@@ -105,13 +104,13 @@ footer b{color:var(--gold);font-weight:600;}
     </div>
     <div class="stat">
       <div class="lab">Diện tích đã bỏ phiếu</div>
-      <div class="val">11.240 <small>m²</small></div>
-      <div class="foot">Trên tổng 18.420 m² đủ điều kiện</div>
+      <div class="val">24.600 <small>m²</small></div>
+      <div class="foot">Trên tổng 40.337 m² đủ điều kiện</div>
     </div>
     <div class="stat">
       <div class="lab">Số căn đã bỏ phiếu</div>
-      <div class="val">196<small>/320</small></div>
-      <div class="foot">Còn lại 124 căn chưa bỏ</div>
+      <div class="val">298<small>/491</small></div>
+      <div class="foot">Còn lại 193 căn chưa bỏ</div>
     </div>
     <div class="stat">
       <div class="lab">Số ứng viên được bầu</div>
@@ -130,35 +129,35 @@ footer b{color:var(--gold);font-weight:600;}
       <div class="qlvh">
         <div class="seg ok">
           <div class="top"><span class="nm">Đồng ý tiếp tục</span><span class="pct">61%</span></div>
-          <div class="m2">6.850 m² / 11.240 m²</div>
+          <div class="m2">15.100 m² / 24.600 m²</div>
         </div>
         <div class="seg no">
-          <div class="top"><span class="nm">Không đồng ý</span><span class="pct">31%</span></div>
-          <div class="m2">3.520 m² / 11.240 m²</div>
+          <div class="top"><span class="nm">Không đồng ý</span><span class="pct">29%</span></div>
+          <div class="m2">7.200 m² / 24.600 m²</div>
         </div>
         <div class="seg abs">
-          <div class="top"><span class="nm">Không có ý kiến</span><span class="pct">8%</span></div>
-          <div class="m2">870 m² / 11.240 m²</div>
+          <div class="top"><span class="nm">Không có ý kiến</span><span class="pct">10%</span></div>
+          <div class="m2">2.300 m² / 24.600 m²</div>
         </div>
       </div>
     </div>
   </div>
 
   <footer>
-    <div>Kết quả tính theo <b>diện tích sở hữu riêng — 1 m² = 1 phiếu biểu quyết</b>. Số liệu cập nhật theo thời gian thực.</div>
+    <div>Kết quả tính theo <b>diện tích sở hữu riêng — 1 m² được tính theo m² của căn hộ bầu</b>. Số liệu cập nhật theo thời gian thực.</div>
     <div>Toàn bộ quá trình được <b>ghi hình</b> và lưu nhật ký · Bản thiết kế mẫu</div>
   </footer>
 </div>
 
 <script>
 const CANDS=[
-  {n:"Ứng viên số 03",m2:9120,elected:true},
-  {n:"Ứng viên số 01",m2:8470,elected:true},
-  {n:"Ứng viên số 05",m2:7980,elected:true},
-  {n:"Ứng viên số 02",m2:5240,elected:false},
-  {n:"Ứng viên số 04",m2:3610,elected:false},
+  {n:"Nguyễn Văn Hải",m2:18500,elected:true},
+  {n:"Lê Minh Quân",m2:16200,elected:true},
+  {n:"Đỗ Anh Tuấn",m2:14800,elected:true},
+  {n:"Trần Thị Thu Hương",m2:9300,elected:false},
+  {n:"Phạm Thị Ngọc Lan",m2:6100,elected:false},
 ];
-const CAST=11240, MAXBAR=Math.max(...CANDS.map(c=>c.m2));
+const CAST=24600, MAXBAR=Math.max(...CANDS.map(c=>c.m2));
 const fmt=n=>n.toLocaleString('vi-VN');
 document.getElementById('cands').innerHTML=CANDS.map((c,i)=>{
   const pct=Math.round(c.m2/CAST*100);

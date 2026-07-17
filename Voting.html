@@ -194,12 +194,18 @@ h2{font-family:'Lora',serif;font-size:23px;color:var(--green);margin-bottom:6px;
 </div>
 
 <script>
-const UNITS=[
-  {mc:"J1-05.03",m2:74},{mc:"J1-08.05",m2:88},{mc:"J1-12.03",m2:120},{mc:"J1-15.07",m2:96},
-  {mc:"J2-03.02",m2:65},{mc:"J2-08.03",m2:82},{mc:"J2-11.09",m2:110},{mc:"J2-12.02",m2:78},
-  {mc:"J2-14.06",m2:134},{mc:"J1-06.02",m2:69},{mc:"J1-18.01",m2:145},{mc:"J2-09.04",m2:91},
-];
-const VOTED=new Set(["J1-08.05"]); // demo: căn đã bỏ phiếu (khóa)
+const p2=n=>String(n).padStart(2,'0');
+const UNITS=(()=>{
+  const out=[];
+  const J1A=[60,86,107,86,60,107,86,60,107,86,60]; // 11 căn/sàn
+  for(let f=6;f<=29;f++)for(let u=0;u<11;u++)out.push({mc:`J1-${p2(f)}.${p2(u+1)}`,m2:J1A[u]});
+  for(let u=0;u<6;u++)out.push({mc:`J1-30.${p2(u+1)}`,m2:J1A[u]}); // tầng 30 (~270 căn)
+  const J2A=[60,86,107,86,60,107,86,60,86]; // 9 căn/sàn
+  for(let f=6;f<=29;f++)for(let u=0;u<9;u++)out.push({mc:`J2-${p2(f)}.${p2(u+1)}`,m2:J2A[u]});
+  for(let u=0;u<5;u++)out.push({mc:`J2-30.${p2(u+1)}`,m2:J2A[u]}); // tầng 30 (~221 căn)
+  return out;
+})();
+const VOTED=(()=>{ const pool=UNITS.filter(u=>u.mc.startsWith("J1-06")); const s=new Set(); while(s.size<3&&s.size<pool.length){ s.add(pool[Math.floor(Math.random()*pool.length)].mc); } return s; })(); // demo: 3 căn ngẫu nhiên trong tầng J1-06 đã bỏ phiếu (khóa)
 const CANDS=[
   {n:"Nguyễn Văn Hải",u:"Căn hộ J1-15.07"},
   {n:"Trần Thị Thu Hương",u:"Căn hộ J2-08.03"},
